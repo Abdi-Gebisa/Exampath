@@ -1,0 +1,10 @@
+{
+  "name": "ExamPath - Study with direction",
+  "short_name": "ExamPath",
+  "description": "An offline-first study planner and practice space.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#17364a"
+}

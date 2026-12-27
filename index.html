@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17364a">
+  <meta name="description" content="ExamPath is a simple offline study planner and practice space for secondary-school students.">
+  <title>ExamPath | Study with direction</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ExamPath home"><span class="brand-icon">E</span><span>ExamPath</span></a>
+    <div class="top-right"><span class="offline-dot"></span><span id="connectionLabel">Ready to study</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="kicker">A QUIETER WAY TO PREPARE</p>
+        <h1>One clear step at a time.</h1>
+        <p>ExamPath gives you a place to plan your study, keep track of topics and practise questions. Your work stays on this device, so you can use it without a constant connection.</p>
+      </div>
+      <aside class="today-card">
+        <span class="today-label">TODAY</span>
+        <strong id="todayText">—</strong>
+        <span id="dailyLine">Start with one manageable task.</span>
+      </aside>
+    </section>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-page="overview">Overview</button>
+      <button class="nav-button" data-page="planner">Study plan</button>
+      <button class="nav-button" data-page="topics">Topics</button>
+      <button class="nav-button" data-page="practice">Practice</button>
+      <button class="nav-button" data-page="progress">My progress</button>
+    </nav>
+
+    <section class="page active" id="overview">
+      <div class="page-title"><div><p class="kicker">YOUR WORKSPACE</p><h2>Good to have you here.</h2><p class="muted">A quick view of the work you have recorded.</p></div></div>
+      <div class="metric-grid">
+        <article class="metric"><span>Study tasks</span><strong id="metricTasks">0</strong><small>In your plan</small></article>
+        <article class="metric"><span>Topics completed</span><strong id="metricTopics">0 / 0</strong><small>From your checklist</small></article>
+        <article class="metric"><span>Practice accuracy</span><strong id="metricAccuracy">—</strong><small>Based on checked answers</small></article>
+      </div>
+      <div class="two-column">
+        <article class="card">
+          <div class="card-head"><h3>Coming up</h3><button class="quiet-link" data-open="planner">Open study plan →</button></div>
+          <div id="overviewTasks" class="empty">No study tasks yet. Add one when you are ready.</div>
+        </article>
+        <article class="card callout">
+          <p class="kicker">A SMALL SUGGESTION</p>
+          <h3>Choose one topic to understand well.</h3>
+          <p class="muted">A focused session is often more useful than trying to cover everything at once.</p>
+          <button class="button primary" data-open="planner">Plan a session</button>
+        </article>
+      </div>
+      <div class="note-banner"><strong>Made for steady preparation.</strong><span>ExamPath is a personal study tool, not an official examination service.</span></div>
+    </section>
+
+    <section class="page" id="planner">
+      <div class="page-title"><div><p class="kicker">MAKE A PLAN</p><h2>Study plan</h2><p class="muted">Add a task you can realistically work on.</p></div></div>
+      <div class="two-column planner-grid">
+        <form id="taskForm" class="card form-card">
+          <h3>New study task</h3>
+          <label>Subject
+            <select id="subjectField" required>
+              <option value="">Choose a subject</option>
+              <option>Physics</option><option>Mathematics</option><option>Chemistry</option>
+              <option>Biology</option><option>English</option><option>Other</option>
+            </select>
+          </label>
+          <label>What will you study?
+            <input id="taskField" maxlength="100" required placeholder="e.g. Solve motion problems">
+          </label>
+          <div class="form-row">
+            <label>Study date<input id="dateField" type="date" required></label>
+            <label>Minutes<input id="minutesField" type="number" min="10" max="360" step="5" value="45" required></label>
+          </div>
+          <button class="button primary" type="submit">Add task</button>
+          <p class="help-text">Keep the task specific. You can change your plan at any time.</p>
+        </form>
+        <article class="card">
+          <div class="card-head"><h3>All study tasks</h3><span class="badge" id="taskBadge">0 tasks</span></div>
+          <div id="taskList" class="item-list"><p class="empty">Your tasks will appear here.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="topics">
+      <div class="page-title"><div><p class="kicker">KEEP TRACK</p><h2>Topic checklist</h2><p class="muted">Write down the topics you want to cover. Tick them when you feel ready to move on.</p></div></div>
+      <article class="card">
+        <form id="topicForm" class="add-row">
+          <input id="topicField" maxlength="100" required placeholder="Add a topic, e.g. Newton's laws">
+          <select id="topicSubject" aria-label="Topic subject">
+            <option>Physics</option><option>Mathematics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>Other</option>
+          </select>
+          <button class="button primary" type="submit">Add topic</button>
+        </form>
+        <div class="topic-summary"><span id="topicSummary">0 topics added</span><span id="topicPercent">0% complete</span></div>
+        <div class="thin-progress"><span id="topicBar"></span></div>
+        <div id="topicList" class="topic-list"><p class="empty">Your topic checklist is empty for now.</p></div>
+      </article>
+    </section>
+
+    <section class="page" id="practice">
+      <div class="page-title"><div><p class="kicker">PRACTISE AND REVIEW</p><h2>Practice corner</h2><p class="muted">Try a question before revealing the explanation.</p></div></div>
+      <article class="card quiz-card">
+        <div class="quiz-top"><span class="badge" id="questionCounter">Question 1</span><span class="muted" id="questionSubject">Physics</span></div>
+        <h3 id="questionPrompt">Loading question…</h3>
+        <div id="choices" class="choices"></div>
+        <div id="explanation" class="explanation" aria-live="polite"></div>
+        <div class="button-row"><button id="checkButton" class="button primary" disabled>Check answer</button><button id="nextButton" class="button secondary" disabled>Next question</button></div>
+      </article>
+      <p class="help-text below-note">The included questions are demonstration content only. They are not an official or fully reviewed EUEE question bank.</p>
+    </section>
+
+    <section class="page" id="progress">
+      <div class="page-title"><div><p class="kicker">LOOK BACK</p><h2>Your progress</h2><p class="muted">This page reflects only the information you have entered in ExamPath.</p></div></div>
+      <div class="metric-grid">
+        <article class="metric"><span>Tasks in plan</span><strong id="progressTasks">0</strong></article>
+        <article class="metric"><span>Topics completed</span><strong id="progressTopics">0</strong></article>
+        <article class="metric"><span>Questions checked</span><strong id="progressQuestions">0</strong></article>
+      </div>
+      <article class="card">
+        <div class="card-head"><h3>Practice record</h3><span class="muted" id="practiceRecord">No answers checked yet</span></div>
+        <div class="thin-progress"><span id="accuracyBar"></span></div>
+        <p class="help-text" id="accuracyDescription">Your accuracy will appear here after you check an answer.</p>
+      </article>
+      <article class="card privacy-card">
+        <h3>Your study data stays on this device</h3>
+        <p class="muted">ExamPath does not create an account or send your study records to a server. Export a backup if you want to keep a copy. Clearing browser storage can remove this data.</p>
+        <div class="button-row"><button class="button secondary" id="exportButton">Export my backup</button><button class="button danger" id="clearButton">Clear study data</button></div>
+      </article>
+    </section>
+
+    <footer><span class="footer-brand">ExamPath</span><span>A student-built study companion · Offline-first</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
