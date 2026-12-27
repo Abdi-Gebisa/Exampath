@@ -1,7 +1,7 @@
 {
   "name": "ExamPath - Study with direction",
   "short_name": "ExamPath",
-  "description": "An offline-first study planner and practice space.",
+  "description": "An offline-first study planner, practice space and revision guide.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

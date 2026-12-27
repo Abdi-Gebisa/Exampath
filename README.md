@@ -1,50 +1,51 @@
-# ExamPath
+# ExamPath — Study with direction
 
-ExamPath is a small, offline-first study companion for secondary-school students. It is designed around a practical need: keeping study tasks, topic coverage and practice in one place, including when internet access is unreliable.
+ExamPath is an offline-first study companion for secondary-school students. It brings a simple study plan, topic checklist, practice questions and revision guidance into one lightweight website. The goal is practical: help a student decide what to work on next, even when internet access is unreliable.
 
-## What is included
+## What it does
 
-- **Study plan:** add tasks by subject, date and estimated time; mark tasks complete or remove them.
-- **Topic checklist:** add topics, group them by subject and record when each topic is covered.
-- **Practice corner:** answer a small set of demonstration questions and read an explanation after checking an answer.
-- **Progress view:** see task totals, completed topics and practice accuracy.
-- **Local data:** study records are stored in the browser on the current device.
-- **Backup:** export your records as a JSON file.
-- **Offline app shell:** a service worker caches the core files after the first successful visit.
+- **Study plan:** add tasks by subject, date and estimated time; mark them complete or remove them.
+- **Topic checklist:** create a personal list of topics and track which ones are complete.
+- **Practice corner:** work through a locally stored set of multiple-choice questions and read explanations after checking an answer.
+- **Timed practice test:** take a 10-question mixed test with a 10-minute countdown and a saved result.
+- **Revision path:** uses the student's own answer history and unfinished topic list to suggest areas to revisit. This feature runs locally; it does not call an AI service.
+- **Study-session timer:** run a short focus session without leaving the app.
+- **Progress view:** see task totals, topic completion and practice accuracy.
+- **Backup and restore:** export study data as JSON and import a previous ExamPath backup.
+- **Offline app shell:** a service worker caches the core application files after the first successful visit.
 
-## Try it
+## Run it
 
-Open the deployed site over HTTPS. The first visit needs an internet connection so the browser can save the application files. After that, try switching off the connection and reopening the app.
-
-For local testing, serve this folder from `localhost` rather than opening `index.html` directly. Service workers require HTTPS or localhost.
+Open the deployed HTTPS site once while connected to the internet. The browser needs that first visit to cache the app shell. Then switch off the connection and reopen the site. For local testing, serve this folder from `localhost`; service workers do not work when opening the HTML file directly.
 
 ## Publish with GitHub Pages
 
-1. Create a new public GitHub repository named `exampath`.
-2. Upload the files in this folder to the repository root.
-3. Open the repository's **Settings → Pages**.
-4. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-5. Open the published HTTPS address once while online.
-6. Test the planner and practice page, then test again with the device offline.
+1. Upload the contents of this folder to the root of a GitHub repository.
+2. Open **Settings → Pages**.
+3. Select **Deploy from a branch**, choose the `main` branch and `/ (root)`, then save.
+4. Visit the published HTTPS address once while online.
+5. Test the planner, practice, timed test, backup import/export and offline reload on a real phone.
 
 ## Data and privacy
 
-ExamPath does not currently have accounts, cloud sync, analytics or a server-side database. It saves tasks, topics and practice attempts in browser `localStorage` on the device. Browser storage can be cleared by the user or by the browser, so use the backup export if the records matter.
+ExamPath does not currently use accounts, cloud sync, analytics or a server-side database. Study records are saved in browser `localStorage` on the current device. Browser storage may be cleared by the user or browser, so export a backup regularly. Importing a backup replaces the current local records; export first if you need to keep both copies.
 
-## Content note
+## Question content and accuracy
 
-The included questions are short demonstration examples. They are not an official EUEE question bank and have not been presented as a complete or syllabus-verified set. Before using ExamPath for formal exam preparation, add questions that have been checked against the current curriculum and include reliable explanations.
+The built-in questions are original demonstration practice items covering selected introductory topics in Physics, Mathematics, Chemistry, Biology and English. They are **not an official EUEE question bank**, and the set has not been independently verified as complete or fully aligned with the current Ethiopian curriculum. Before using the app for formal exam preparation, review every item and explanation with trusted curriculum materials or a qualified teacher. ExamPath is a learning aid, not an examination authority or a guarantee of exam performance.
+
+## Technology
+
+The app uses HTML, CSS and plain JavaScript, browser local storage, JSON file import/export and a service worker. It has no external JavaScript framework, paid API or required online database.
 
 ## Development and attribution
 
-This project was created for the Syntax Hacks 2026 hackathon period. The participant should review, test, understand and make their own changes to every part before submission.
-
-AI assistance was used to generate and refine parts of the initial source code and documentation. The application uses standard browser technologies and does not bundle third-party JavaScript libraries, external images or paid APIs. The participant is responsible for verifying the implementation and describing any further tools, assets or code used in the final submission.
+This project was developed for the Syntax Hacks 2026 project period. The participant should review the event's official rules and accurately describe the work completed during the event. AI assistance was used to generate and refine parts of the source code and documentation. The participant should understand, test and adapt the code, and disclose AI assistance and any other external tools or assets as required by the event. Do not claim that AI-assisted portions were written entirely without assistance.
 
 ## Current limitations
 
-- No user accounts or cross-device synchronisation.
-- No teacher dashboard or shared class workspace.
-- No import function for question banks yet.
-- The sample question set is intentionally small.
-- Data is local to one browser and device.
+- Data is stored in one browser on one device; there is no account or cross-device sync.
+- The question set is limited and is not an official or comprehensive examination bank.
+- Revision suggestions are rule-based summaries of local activity, not machine-learning predictions.
+- The app has no teacher dashboard, class sharing or cloud backup.
+- Offline use depends on a successful initial visit and the browser retaining its cached files.

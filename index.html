@@ -34,6 +34,7 @@
       <button class="nav-button" data-page="planner">Study plan</button>
       <button class="nav-button" data-page="topics">Topics</button>
       <button class="nav-button" data-page="practice">Practice</button>
+      <button class="nav-button" data-page="revision">Revision path</button>
       <button class="nav-button" data-page="progress">My progress</button>
     </nav>
 
@@ -56,6 +57,10 @@
           <button class="button primary" data-open="planner">Plan a session</button>
         </article>
       </div>
+      <article class="card timer-card">
+        <div><p class="kicker">FOCUSED STUDY</p><h3>Study session timer</h3><p class="muted">Choose a short session, put distractions aside and take a break when it ends.</p></div>
+        <div class="timer-controls"><strong id="timerDisplay">25:00</strong><div class="button-row"><button class="button primary" id="timerStart">Start</button><button class="button secondary" id="timerPause">Pause</button><button class="button secondary" id="timerReset">Reset</button></div><label class="timer-length">Minutes <select id="timerLength"><option value="15">15</option><option value="25" selected>25</option><option value="40">40</option><option value="50">50</option></select></label></div>
+      </article>
       <div class="note-banner"><strong>Made for steady preparation.</strong><span>ExamPath is a personal study tool, not an official examination service.</span></div>
     </section>
 
@@ -106,7 +111,16 @@
 
     <section class="page" id="practice">
       <div class="page-title"><div><p class="kicker">PRACTISE AND REVIEW</p><h2>Practice corner</h2><p class="muted">Try a question before revealing the explanation.</p></div></div>
-      <article class="card quiz-card">
+      <article class="card test-launch">
+        <div><h3>Timed practice test</h3><p class="muted">Try a 10-question mixed test with a 10-minute limit. Your result is saved on this device.</p></div>
+        <button class="button primary" id="startTest">Start 10-minute test</button>
+      </article>
+      <article class="card test-panel" id="testPanel" hidden>
+        <div class="quiz-top"><span class="badge" id="testCounter">Question 1 of 10</span><strong id="testClock">10:00</strong></div>
+        <h3 id="testPrompt"></h3><div id="testChoices" class="choices"></div>
+        <div class="button-row"><button class="button secondary" id="testPrev">Previous</button><button class="button secondary" id="testNext">Next</button><button class="button primary" id="submitTest">Submit test</button></div>
+      </article>
+      <article class="card quiz-card" id="quickPractice">
         <div class="quiz-top"><span class="badge" id="questionCounter">Question 1</span><span class="muted" id="questionSubject">Physics</span></div>
         <h3 id="questionPrompt">Loading question…</h3>
         <div id="choices" class="choices"></div>
@@ -114,6 +128,13 @@
         <div class="button-row"><button id="checkButton" class="button primary" disabled>Check answer</button><button id="nextButton" class="button secondary" disabled>Next question</button></div>
       </article>
       <p class="help-text below-note">The included questions are demonstration content only. They are not an official or fully reviewed EUEE question bank.</p>
+    </section>
+
+    <section class="page" id="revision">
+      <div class="page-title"><div><p class="kicker">STUDY WITH PURPOSE</p><h2>Your revision path</h2><p class="muted">Use your practice history and topic checklist to decide what deserves attention next.</p></div></div>
+      <article class="card"><div class="card-head"><h3>Suggested next steps</h3><span class="badge">Based on your records</span></div><div id="revisionSuggestions" class="suggestion-list"><p class="empty">Answer a few questions and add topics to receive useful revision suggestions.</p></div></article>
+      <article class="card revision-subjects"><h3>Practice by subject</h3><div id="subjectBreakdown" class="subject-breakdown"><p class="empty">Your subject results will appear here after practice.</p></div></article>
+      <p class="help-text">Suggestions are generated locally from your saved activity. They are not an AI diagnosis or a prediction of examination results.</p>
     </section>
 
     <section class="page" id="progress">
@@ -131,7 +152,7 @@
       <article class="card privacy-card">
         <h3>Your study data stays on this device</h3>
         <p class="muted">ExamPath does not create an account or send your study records to a server. Export a backup if you want to keep a copy. Clearing browser storage can remove this data.</p>
-        <div class="button-row"><button class="button secondary" id="exportButton">Export my backup</button><button class="button danger" id="clearButton">Clear study data</button></div>
+        <div class="button-row"><button class="button secondary" id="exportButton">Export my backup</button><button class="button secondary" id="importButton">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="button danger" id="clearButton">Clear study data</button></div>
       </article>
     </section>
 

@@ -1,205 +1,74 @@
-// ExamPath keeps its first version deliberately small: no account, no server and no framework.
+// ExamPath is kept lightweight so it can run on everyday phones, including offline.
 const STORE = "exampath-final-v1";
-const starterQuestions = [
-  {subject:"Physics", question:"Which quantity describes the rate of change of displacement with time?", options:["Speed","Velocity","Acceleration","Force"], answer:1, explanation:"Velocity is displacement divided by the time taken. It includes direction."},
-  {subject:"Physics", question:"What is the SI unit of force?", options:["Joule","Watt","Newton","Pascal"], answer:2, explanation:"The SI unit of force is the newton (N)."},
-  {subject:"Mathematics", question:"Solve: 3x + 5 = 20.", options:["3","5","7","15"], answer:1, explanation:"Subtract 5 from both sides: 3x = 15, so x = 5."},
-  {subject:"Chemistry", question:"Which particle has a negative electric charge?", options:["Proton","Neutron","Electron","Nucleus"], answer:2, explanation:"An electron carries a negative electric charge."},
-  {subject:"Biology", question:"Which cell structure contains most of the genetic material in a typical plant cell?", options:["Nucleus","Cell wall","Vacuole","Cytoplasm"], answer:0, explanation:"The nucleus contains most of the cell's genetic material."},
-  {subject:"Physics", question:"A car travels 100 metres in 5 seconds at constant speed. What is its speed?", options:["5 m/s","20 m/s","50 m/s","500 m/s"], answer:1, explanation:"Speed = distance ÷ time = 100 ÷ 5 = 20 m/s."},
-  {subject:"Mathematics", question:"What is the gradient of the line y = 4x - 2?", options:["-2","2","4","-4"], answer:2, explanation:"In y = mx + c, m is the gradient. Here m = 4."},
-  {subject:"English", question:"Choose the grammatically correct sentence.", options:["She go to school.","She goes to school.","She going to school.","She gone to school."], answer:1, explanation:"With 'she' in the simple present, the verb takes -s: 'goes'."}
+const NEW_STORE = "exampath-data-v2";
+const questions = [
+  {id:"p1",subject:"Physics",topic:"Motion",question:"Which quantity describes the rate of change of displacement with time?",options:["Speed","Velocity","Acceleration","Force"],answer:1,explanation:"Velocity is the rate of change of displacement. It has both magnitude and direction."},
+  {id:"p2",subject:"Physics",topic:"Forces",question:"What is the SI unit of force?",options:["Joule","Watt","Newton","Pascal"],answer:2,explanation:"Force is measured in newtons (N). One newton is one kilogram metre per second squared."},
+  {id:"p3",subject:"Physics",topic:"Motion",question:"A car travels 100 m in 5 s at constant speed. What is its speed?",options:["5 m/s","20 m/s","50 m/s","500 m/s"],answer:1,explanation:"Speed = distance ÷ time = 100 ÷ 5 = 20 m/s."},
+  {id:"p4",subject:"Physics",topic:"Electricity",question:"A 12 V source is connected across a 4 Ω resistor. What current flows?",options:["0.33 A","3 A","8 A","48 A"],answer:1,explanation:"Using Ohm's law, I = V/R = 12/4 = 3 A."},
+  {id:"p5",subject:"Physics",topic:"Energy",question:"What is the SI unit of work?",options:["Newton","Joule","Watt","Ampere"],answer:1,explanation:"Work and energy are measured in joules (J)."},
+  {id:"p6",subject:"Physics",topic:"Waves",question:"The number of complete oscillations per second is called…",options:["Wavelength","Amplitude","Frequency","Period"],answer:2,explanation:"Frequency is the number of complete cycles per second and is measured in hertz."},
+  {id:"m1",subject:"Mathematics",topic:"Algebra",question:"Solve: 3x + 5 = 20.",options:["3","5","7","15"],answer:1,explanation:"Subtract 5 from both sides: 3x = 15. Divide by 3 to get x = 5."},
+  {id:"m2",subject:"Mathematics",topic:"Functions",question:"What is the gradient of the line y = 4x − 2?",options:["−2","2","4","−4"],answer:2,explanation:"In y = mx + c, m is the gradient. Here m = 4."},
+  {id:"m3",subject:"Mathematics",topic:"Geometry",question:"What is the sum of the interior angles of a triangle?",options:["90°","180°","270°","360°"],answer:1,explanation:"The interior angles of every Euclidean triangle add up to 180 degrees."},
+  {id:"m4",subject:"Mathematics",topic:"Algebra",question:"If x² = 49 and x is positive, what is x?",options:["−7","0","7","49"],answer:2,explanation:"The positive square root of 49 is 7."},
+  {id:"m5",subject:"Mathematics",topic:"Statistics",question:"What is the mean of 2, 4, 6 and 8?",options:["4","5","6","20"],answer:1,explanation:"Mean = (2 + 4 + 6 + 8) ÷ 4 = 5."},
+  {id:"c1",subject:"Chemistry",topic:"Atomic structure",question:"Which particle has a negative electric charge?",options:["Proton","Neutron","Electron","Nucleus"],answer:2,explanation:"An electron carries a negative electric charge."},
+  {id:"c2",subject:"Chemistry",topic:"Periodic table",question:"Elements in the same group of the periodic table generally have the same…",options:["Number of shells","Number of valence electrons","Atomic mass","Number of neutrons"],answer:1,explanation:"For main-group elements, members of a group have the same number of outer-shell electrons."},
+  {id:"c3",subject:"Chemistry",topic:"Acids and bases",question:"A solution with pH 3 is best described as…",options:["Acidic","Neutral","Alkaline","Pure water"],answer:0,explanation:"A pH below 7 indicates an acidic solution."},
+  {id:"c4",subject:"Chemistry",topic:"Chemical bonding",question:"What type of bond forms when atoms share pairs of electrons?",options:["Ionic","Covalent","Metallic","Hydrogen"],answer:1,explanation:"A covalent bond involves sharing one or more pairs of electrons."},
+  {id:"b1",subject:"Biology",topic:"Cell biology",question:"Which cell structure contains most genetic material in a typical plant cell?",options:["Nucleus","Cell wall","Vacuole","Cytoplasm"],answer:0,explanation:"The nucleus contains most of the genetic material in a typical plant cell."},
+  {id:"b2",subject:"Biology",topic:"Cell biology",question:"Which organelle is the main site of aerobic respiration?",options:["Ribosome","Mitochondrion","Chloroplast","Golgi apparatus"],answer:1,explanation:"Mitochondria are the main site of aerobic respiration in eukaryotic cells."},
+  {id:"b3",subject:"Biology",topic:"Photosynthesis",question:"Which gas is taken in by green plants during photosynthesis?",options:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],answer:2,explanation:"Plants use carbon dioxide and water to make carbohydrates during photosynthesis."},
+  {id:"b4",subject:"Biology",topic:"Genetics",question:"A section of DNA that carries information for a characteristic is called a…",options:["Tissue","Gene","Cell","Organ"],answer:1,explanation:"A gene is a section of DNA that contains information used to produce a functional product."},
+  {id:"e1",subject:"English",topic:"Grammar",question:"Choose the grammatically correct sentence.",options:["She go to school.","She goes to school.","She going to school.","She gone to school."],answer:1,explanation:"In the simple present, a third-person singular subject takes the -s form: goes."},
+  {id:"e2",subject:"English",topic:"Vocabulary",question:"Choose the closest meaning of 'accurate'.",options:["Correct","Careless","Late","Unclear"],answer:0,explanation:"Accurate means correct or precise."},
+  {id:"e3",subject:"English",topic:"Grammar",question:"Which word is a conjunction in this sentence: 'I studied because the test was near.'?",options:["studied","because","test","near"],answer:1,explanation:"Because connects the reason clause to the main clause, so it is a conjunction."}
 ];
+const subjects = ["Physics","Mathematics","Chemistry","Biology","English","Other"];
+function emptyData(){return {tasks:[],topics:[],attempts:[],testResults:[],sessions:[]};}
+function normalise(value){const base=emptyData();if(!value||typeof value!=="object")return base;for(const key of Object.keys(base))base[key]=Array.isArray(value[key])?value[key]:[];return base;}
+function readData(){try{const newer=localStorage.getItem(NEW_STORE);if(newer)return normalise(JSON.parse(newer));return normalise(JSON.parse(localStorage.getItem(STORE)));}catch(error){return emptyData();}}
+let data=readData(), qIndex=0, chosen=null, answered=false;
+function makeId(){return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(){try{localStorage.setItem(NEW_STORE,JSON.stringify(data));render();}catch(error){alert("The browser could not save this change. Export a backup and check available device storage.");}}
+function dateLabel(value){if(!value)return "No date";const date=new Date(value+"T12:00:00");return Number.isNaN(date.getTime())?value:date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});}
+function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function openPage(page){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===page));document.querySelectorAll(".nav-button").forEach(el=>el.classList.toggle("active",el.dataset.page===page));if(page==="revision")renderRevision();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav-button").forEach(el=>el.addEventListener("click",()=>openPage(el.dataset.page)));
+document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>openPage(el.dataset.open)));
+const today=new Date();document.getElementById("todayText").textContent=today.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});document.getElementById("dateField").value=todayISO();
 
-function emptyData(){ return {tasks:[], topics:[], attempts:[]}; }
-function readData(){
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE));
-    if (!saved || typeof saved !== "object") return emptyData();
-    return {tasks:Array.isArray(saved.tasks)?saved.tasks:[], topics:Array.isArray(saved.topics)?saved.topics:[], attempts:Array.isArray(saved.attempts)?saved.attempts:[]};
-  } catch (error) { return emptyData(); }
-}
-let data = readData();
-let qIndex = 0;
-let chosen = null;
-let answered = false;
-
-function save(){ localStorage.setItem(STORE, JSON.stringify(data)); render(); }
-function safeText(value){
-  return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-function dateLabel(dateString){
-  if (!dateString) return "No date";
-  const date = new Date(dateString + "T12:00:00");
-  return Number.isNaN(date.getTime()) ? dateString : date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
-}
-function openPage(page){
-  document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === page));
-  document.querySelectorAll(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll(".nav-button").forEach(button => button.addEventListener("click", () => openPage(button.dataset.page)));
-document.querySelectorAll("[data-open]").forEach(button => button.addEventListener("click", () => openPage(button.dataset.open)));
-
-const now = new Date();
-document.getElementById("todayText").textContent = now.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
-document.getElementById("dateField").value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-
-document.getElementById("taskForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const task = {
-    id: makeId(),
-    subject: document.getElementById("subjectField").value,
-    title: document.getElementById("taskField").value.trim(),
-    date: document.getElementById("dateField").value,
-    minutes: Number(document.getElementById("minutesField").value),
-    done: false
-  };
-  if (!task.subject || !task.title || !task.date || !Number.isFinite(task.minutes)) return;
-  data.tasks.push(task);
-  event.target.reset();
-  document.getElementById("dateField").value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-  document.getElementById("minutesField").value = 45;
-  save();
-});
-document.getElementById("topicForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const field = document.getElementById("topicField");
-  const name = field.value.trim();
-  if (!name) return;
-  data.topics.push({id:makeId(),name,subject:document.getElementById("topicSubject").value,done:false});
-  field.value = "";
-  save();
-});
-
-document.getElementById("taskList").addEventListener("click", event => {
-  const doneButton = event.target.closest("[data-task-done]");
-  const removeButton = event.target.closest("[data-task-remove]");
-  if (doneButton) {
-    const task = data.tasks.find(item => item.id === doneButton.dataset.taskDone);
-    if (task) task.done = !task.done;
-    save();
-  } else if (removeButton) {
-    data.tasks = data.tasks.filter(item => item.id !== removeButton.dataset.taskRemove);
-    save();
-  }
-});
-document.getElementById("topicList").addEventListener("change", event => {
-  if (!event.target.matches("[data-topic-check]")) return;
-  const topic = data.topics.find(item => item.id === event.target.dataset.topicCheck);
-  if (topic) topic.done = event.target.checked;
-  save();
-});
-document.getElementById("topicList").addEventListener("click", event => {
-  const button = event.target.closest("[data-topic-remove]");
-  if (!button) return;
-  data.topics = data.topics.filter(item => item.id !== button.dataset.topicRemove);
-  save();
-});
-
-function makeId(){
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
-}
-function taskMarkup(task){
-  return `<div class="task-item">
-    <div class="task-main"><strong>${safeText(task.subject)} · ${safeText(task.title)}</strong><small>${dateLabel(task.date)} · ${task.minutes} minutes ${task.done?"· Completed":""}</small></div>
-    <div class="task-actions"><button class="task-done ${task.done?"done":""}" data-task-done="${task.id}">${task.done?"Completed":"Mark done"}</button><button class="remove" data-task-remove="${task.id}" aria-label="Remove task">Remove</button></div>
-  </div>`;
-}
-function render(){
-  const sorted = [...data.tasks].sort((a,b)=>a.date.localeCompare(b.date));
-  const pending = sorted.filter(task=>!task.done);
-  document.getElementById("taskList").innerHTML = sorted.length ? sorted.map(taskMarkup).join("") : '<p class="empty">Your tasks will appear here.</p>';
-  document.getElementById("overviewTasks").innerHTML = pending.length ? `<div class="item-list">${pending.slice(0,3).map(taskMarkup).join("")}</div>` : '<p class="empty">Nothing waiting in your plan. Add a task when you are ready.</p>';
-  document.getElementById("taskBadge").textContent = `${sorted.length} task${sorted.length===1?"":"s"}`;
-
-  const finished = data.topics.filter(topic=>topic.done).length;
-  const percent = data.topics.length ? Math.round(finished/data.topics.length*100) : 0;
-  document.getElementById("topicList").innerHTML = data.topics.length ? data.topics.map(topic=>`
-    <div class="topic-row ${topic.done?"completed":""}">
-      <input type="checkbox" data-topic-check="${topic.id}" ${topic.done?"checked":""} aria-label="Mark ${safeText(topic.name)} complete">
-      <span class="topic-name">${safeText(topic.name)}</span><span class="topic-subject">${safeText(topic.subject)}</span>
-      <button class="remove" data-topic-remove="${topic.id}" aria-label="Remove topic">×</button>
-    </div>`).join("") : '<p class="empty">Your topic checklist is empty for now.</p>';
-  document.getElementById("topicSummary").textContent = `${data.topics.length} topic${data.topics.length===1?"":"s"} added`;
-  document.getElementById("topicPercent").textContent = `${percent}% complete`;
-  document.getElementById("topicBar").style.width = `${percent}%`;
-
-  const total = data.attempts.length;
-  const correct = data.attempts.filter(item=>item.correct).length;
-  const accuracy = total ? Math.round(correct/total*100) : null;
-  document.getElementById("metricTasks").textContent = data.tasks.length;
-  document.getElementById("metricTopics").textContent = `${finished} / ${data.topics.length}`;
-  document.getElementById("metricAccuracy").textContent = accuracy === null ? "—" : `${accuracy}%`;
-  document.getElementById("progressTasks").textContent = data.tasks.length;
-  document.getElementById("progressTopics").textContent = finished;
-  document.getElementById("progressQuestions").textContent = total;
-  document.getElementById("practiceRecord").textContent = total ? `${correct} correct from ${total} checked` : "No answers checked yet";
-  document.getElementById("accuracyBar").style.width = `${accuracy || 0}%`;
-  document.getElementById("accuracyDescription").textContent = accuracy === null ? "Your accuracy will appear here after you check an answer." : `Your current accuracy is ${accuracy}%. Review explanations as well as your score.`;
-}
-
-function showQuestion(){
-  const q = starterQuestions[qIndex];
-  document.getElementById("questionCounter").textContent = `Question ${qIndex+1} of ${starterQuestions.length}`;
-  document.getElementById("questionSubject").textContent = q.subject;
-  document.getElementById("questionPrompt").textContent = q.question;
-  document.getElementById("choices").innerHTML = q.options.map((option,index)=>`
-    <button class="choice ${chosen===index?"selected":""}" data-choice="${index}" ${answered?"disabled":""}>${String.fromCharCode(65+index)}. ${safeText(option)}</button>`).join("");
-  document.getElementById("explanation").textContent = "";
-  document.getElementById("explanation").className = "explanation";
-  document.getElementById("checkButton").disabled = true;
-  document.getElementById("nextButton").disabled = true;
-}
-document.getElementById("choices").addEventListener("click", event => {
-  const button = event.target.closest("[data-choice]");
-  if (!button || answered) return;
-  chosen = Number(button.dataset.choice);
-  document.querySelectorAll(".choice").forEach(item=>item.classList.toggle("selected",Number(item.dataset.choice)===chosen));
-  document.getElementById("checkButton").disabled = false;
-});
-document.getElementById("checkButton").addEventListener("click", () => {
-  if (chosen === null || answered) return;
-  const q = starterQuestions[qIndex];
-  const correct = chosen === q.answer;
-  answered = true;
-  data.attempts.push({question:q.question,subject:q.subject,correct,checkedAt:new Date().toISOString()});
-  document.getElementById("explanation").textContent = `${correct?"That's right. ":"Not quite. "}${q.explanation}`;
-  document.getElementById("explanation").className = `explanation ${correct?"good":"review"}`;
-  document.querySelectorAll(".choice").forEach((button,index)=>{
-    button.disabled = true;
-    if (index === q.answer) button.classList.add("selected");
-  });
-  document.getElementById("checkButton").disabled = true;
-  document.getElementById("nextButton").disabled = false;
-  save();
-});
-document.getElementById("nextButton").addEventListener("click", () => {
-  qIndex = (qIndex + 1) % starterQuestions.length;
-  chosen = null;
-  answered = false;
-  showQuestion();
-});
-
-document.getElementById("exportButton").addEventListener("click", () => {
-  const backup = new Blob([JSON.stringify({format:"ExamPath backup",version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
-  const url = URL.createObjectURL(backup);
-  const link = document.createElement("a");
-  link.href = url; link.download = "exampath-backup.json"; link.click();
-  URL.revokeObjectURL(url);
-});
-document.getElementById("clearButton").addEventListener("click", () => {
-  if (!window.confirm("Clear all study tasks, topics and practice records saved in this browser?")) return;
-  data = emptyData();
-  localStorage.removeItem(STORE);
-  qIndex = 0; chosen = null; answered = false;
-  render(); showQuestion();
-});
-
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
-    document.getElementById("connectionLabel").textContent = "Offline setup unavailable";
-  }));
-}
-render();
-showQuestion();
+document.getElementById("taskForm").addEventListener("submit",e=>{e.preventDefault();const task={id:makeId(),subject:document.getElementById("subjectField").value,title:document.getElementById("taskField").value.trim(),date:document.getElementById("dateField").value,minutes:Number(document.getElementById("minutesField").value),done:false};if(!task.subject||!task.title||!task.date||!Number.isFinite(task.minutes)||task.minutes<10||task.minutes>360)return;data.tasks.push(task);e.target.reset();document.getElementById("dateField").value=todayISO();document.getElementById("minutesField").value=25;save();});
+document.getElementById("topicForm").addEventListener("submit",e=>{e.preventDefault();const field=document.getElementById("topicField"),name=field.value.trim();if(!name)return;data.topics.push({id:makeId(),name,subject:document.getElementById("topicSubject").value,done:false});field.value="";save();});
+document.getElementById("taskList").addEventListener("click",handleTaskAction);document.getElementById("overviewTasks").addEventListener("click",handleTaskAction);
+function handleTaskAction(e){const done=e.target.closest("[data-task-done]"),remove=e.target.closest("[data-task-remove]");if(done){const item=data.tasks.find(t=>t.id===done.dataset.taskDone);if(item)item.done=!item.done;save();}else if(remove){data.tasks=data.tasks.filter(t=>t.id!==remove.dataset.taskRemove);save();}}
+document.getElementById("topicList").addEventListener("change",e=>{if(!e.target.matches("[data-topic-check]"))return;const topic=data.topics.find(t=>t.id===e.target.dataset.topicCheck);if(topic)topic.done=e.target.checked;save();});
+document.getElementById("topicList").addEventListener("click",e=>{const button=e.target.closest("[data-topic-remove]");if(button){data.topics=data.topics.filter(t=>t.id!==button.dataset.topicRemove);save();}});
+function taskMarkup(t){return `<div class="task-item"><div class="task-main"><strong>${safeText(t.subject)} · ${safeText(t.title)}</strong><small>${dateLabel(t.date)} · ${Number(t.minutes)||0} minutes ${t.done?"· Completed":""}</small></div><div class="task-actions"><button class="task-done ${t.done?"done":""}" data-task-done="${safeText(t.id)}">${t.done?"Completed":"Mark done"}</button><button class="remove" data-task-remove="${safeText(t.id)}" aria-label="Remove task">Remove</button></div></div>`;}
+function render(){const sorted=[...data.tasks].sort((a,b)=>(a.date||"").localeCompare(b.date||"")),pending=sorted.filter(t=>!t.done);document.getElementById("taskList").innerHTML=sorted.length?sorted.map(taskMarkup).join(""):'<p class="empty">Your tasks will appear here.</p>';document.getElementById("overviewTasks").innerHTML=pending.length?`<div class="item-list">${pending.slice(0,3).map(taskMarkup).join("")}</div>`:'<p class="empty">Nothing waiting in your plan. Add a task when you are ready.</p>';document.getElementById("taskBadge").textContent=`${sorted.length} task${sorted.length===1?"":"s"}`;
+const finished=data.topics.filter(t=>t.done).length,percent=data.topics.length?Math.round(finished/data.topics.length*100):0;document.getElementById("topicList").innerHTML=data.topics.length?data.topics.map(t=>`<div class="topic-row ${t.done?"completed":""}"><input type="checkbox" data-topic-check="${safeText(t.id)}" ${t.done?"checked":""} aria-label="Mark ${safeText(t.name)} complete"><span class="topic-name">${safeText(t.name)}</span><span class="topic-subject">${safeText(t.subject)}</span><button class="remove" data-topic-remove="${safeText(t.id)}" aria-label="Remove topic">×</button></div>`).join(""):'<p class="empty">Your topic checklist is empty for now.</p>';document.getElementById("topicSummary").textContent=`${data.topics.length} topic${data.topics.length===1?"":"s"} added`;document.getElementById("topicPercent").textContent=`${percent}% complete`;document.getElementById("topicBar").style.width=`${percent}%`;
+const total=data.attempts.length,correct=data.attempts.filter(a=>a.correct).length,accuracy=total?Math.round(correct/total*100):null;document.getElementById("metricTasks").textContent=data.tasks.length;document.getElementById("metricTopics").textContent=`${finished} / ${data.topics.length}`;document.getElementById("metricAccuracy").textContent=accuracy===null?"—":`${accuracy}%`;document.getElementById("progressTasks").textContent=data.tasks.length;document.getElementById("progressTopics").textContent=finished;document.getElementById("progressQuestions").textContent=total;document.getElementById("practiceRecord").textContent=total?`${correct} correct from ${total} checked`:"No answers checked yet";document.getElementById("accuracyBar").style.width=`${accuracy||0}%`;document.getElementById("accuracyDescription").textContent=accuracy===null?"Your accuracy will appear here after you check an answer.":`Your current accuracy is ${accuracy}%. Review explanations as well as your score.`;renderRevision();}
+function showQuestion(){const q=questions[qIndex];document.getElementById("questionCounter").textContent=`Question ${qIndex+1} of ${questions.length}`;document.getElementById("questionSubject").textContent=`${q.subject} · ${q.topic}`;document.getElementById("questionPrompt").textContent=q.question;document.getElementById("choices").innerHTML=q.options.map((o,i)=>`<button class="choice ${chosen===i?"selected":""}" data-choice="${i}" ${answered?"disabled":""}>${String.fromCharCode(65+i)}. ${safeText(o)}</button>`).join("");document.getElementById("explanation").textContent="";document.getElementById("explanation").className="explanation";document.getElementById("checkButton").disabled=true;document.getElementById("nextButton").disabled=true;}
+document.getElementById("choices").addEventListener("click",e=>{const button=e.target.closest("[data-choice]");if(!button||answered)return;chosen=Number(button.dataset.choice);document.querySelectorAll("#choices .choice").forEach(el=>el.classList.toggle("selected",Number(el.dataset.choice)===chosen));document.getElementById("checkButton").disabled=false;});
+document.getElementById("checkButton").addEventListener("click",()=>{if(chosen===null||answered)return;const q=questions[qIndex],correct=chosen===q.answer;answered=true;data.attempts.push({questionId:q.id,question:q.question,subject:q.subject,topic:q.topic,correct,checkedAt:new Date().toISOString()});document.getElementById("explanation").textContent=`${correct?"Correct. ":"Not quite. "}${q.explanation}`;document.getElementById("explanation").className=`explanation ${correct?"good":"review"}`;document.querySelectorAll("#choices .choice").forEach((el,i)=>{el.disabled=true;if(i===q.answer)el.classList.add("selected");});document.getElementById("checkButton").disabled=true;document.getElementById("nextButton").disabled=false;save();});
+document.getElementById("nextButton").addEventListener("click",()=>{qIndex=(qIndex+1)%questions.length;chosen=null;answered=false;showQuestion();});
+function renderRevision(){const attempts=data.attempts,group={};attempts.forEach(a=>{const key=`${a.subject||"Other"}|||${a.topic||"General review"}`;group[key]??={subject:a.subject||"Other",topic:a.topic||"General review",total:0,wrong:0};group[key].total++;if(!a.correct)group[key].wrong++;});const weak=Object.values(group).filter(x=>x.total>=1).sort((a,b)=>(b.wrong/ b.total)-(a.wrong/a.total)||b.total-a.total);const pending=data.topics.filter(t=>!t.done);const suggestions=[];if(weak.length){weak.slice(0,3).forEach(x=>suggestions.push({title:`Review ${x.topic}`,detail:`${x.wrong} incorrect answer${x.wrong===1?"":"s"} in ${x.total} attempt${x.total===1?"":"s"} · ${x.subject}`}));}else suggestions.push({title:"Start with a short practice set",detail:"Answer a few questions so ExamPath can identify topics to revisit."});if(pending.length){const t=pending[0];suggestions.push({title:`Continue your topic checklist: ${t.name}`,detail:`${t.subject} · This topic is still marked as in progress.`});}const overdue=data.tasks.filter(t=>!t.done&&t.date<todayISO());if(overdue.length)suggestions.push({title:"Reschedule an unfinished task",detail:`You have ${overdue.length} unfinished task${overdue.length===1?"":"s"} dated before today.`});document.getElementById("revisionSuggestions").innerHTML=suggestions.map(x=>`<div class="suggestion"><strong>${safeText(x.title)}</strong><span>${safeText(x.detail)}</span></div>`).join("");const subjectsUsed=[...new Set(attempts.map(a=>a.subject||"Other"))];document.getElementById("subjectBreakdown").innerHTML=subjectsUsed.length?subjectsUsed.map(subject=>{const list=attempts.filter(a=>(a.subject||"Other")===subject),right=list.filter(a=>a.correct).length,pct=Math.round(right/list.length*100);return `<div class="subject-result"><div><strong>${safeText(subject)}</strong><span>${right}/${list.length} correct · ${pct}%</span></div><div class="thin-progress"><span style="width:${pct}%"></span></div></div>`;}).join(""):'<p class="empty">Your subject results will appear here after practice.</p>';}
+// A timed set is selected from the local question bank; answers are saved only when submitted.
+let test=null,testIndex=0,testTimer=null,testSeconds=600;
+function updateTestClock(){const m=String(Math.floor(testSeconds/60)).padStart(2,"0"),s=String(testSeconds%60).padStart(2,"0");document.getElementById("testClock").textContent=`${m}:${s}`;}
+function showTestQuestion(){if(!test)return;const q=test.items[testIndex];document.getElementById("testCounter").textContent=`Question ${testIndex+1} of ${test.items.length}`;document.getElementById("testPrompt").textContent=q.question;document.getElementById("testChoices").innerHTML=q.options.map((o,i)=>`<button class="choice ${test.answers[testIndex]===i?"selected":""}" data-test-choice="${i}">${String.fromCharCode(65+i)}. ${safeText(o)}</button>`).join("");document.getElementById("testPrev").disabled=testIndex===0;document.getElementById("testNext").disabled=testIndex===test.items.length-1;}
+document.getElementById("startTest").addEventListener("click",()=>{if(testTimer)clearInterval(testTimer);const pool=[...questions].sort(()=>Math.random()-.5).slice(0,10);test={items:pool,answers:Array(10).fill(null)};testIndex=0;testSeconds=600;document.getElementById("testPanel").hidden=false;document.getElementById("quickPractice").hidden=true;document.getElementById("testPrev").hidden=false;document.getElementById("testNext").hidden=false;document.getElementById("submitTest").hidden=false;document.getElementById("submitTest").disabled=false;document.getElementById("submitTest").textContent="Submit test";document.getElementById("startTest").disabled=true;updateTestClock();showTestQuestion();testTimer=setInterval(()=>{testSeconds--;updateTestClock();if(testSeconds<=0)submitTimedTest();},1000);});
+document.getElementById("testChoices").addEventListener("click",e=>{const b=e.target.closest("[data-test-choice]");if(!b||!test)return;test.answers[testIndex]=Number(b.dataset.testChoice);showTestQuestion();});
+document.getElementById("testPrev").addEventListener("click",()=>{if(testIndex>0){testIndex--;showTestQuestion();}});document.getElementById("testNext").addEventListener("click",()=>{if(testIndex<9){testIndex++;showTestQuestion();}});document.getElementById("submitTest").addEventListener("click",()=>submitTimedTest());
+function submitTimedTest(){if(!test)return;if(testTimer)clearInterval(testTimer);testTimer=null;let score=0;test.items.forEach((q,i)=>{const selected=test.answers[i],correct=selected===q.answer;if(correct)score++;if(selected!==null)data.attempts.push({questionId:q.id,question:q.question,subject:q.subject,topic:q.topic,correct,checkedAt:new Date().toISOString(),source:"timed-test"});});data.testResults.push({score,total:test.items.length,completedAt:new Date().toISOString()});save();document.getElementById("testPrompt").textContent=`Test complete: ${score} out of ${test.items.length} (${Math.round(score/test.items.length*100)}%).`;document.getElementById("testChoices").innerHTML='<p class="empty">Your result has been saved. Review the topics suggested in Revision path.</p>';document.getElementById("testCounter").textContent="Result";document.getElementById("testPrev").hidden=true;document.getElementById("testNext").hidden=true;document.getElementById("submitTest").textContent="Test submitted";document.getElementById("submitTest").disabled=true;document.getElementById("startTest").disabled=false;document.getElementById("startTest").textContent="Start another test";document.getElementById("quickPractice").hidden=false;test=null;}
+// Focus timer
+let timerRemaining=1500,timerInterval=null;function paintTimer(){document.getElementById("timerDisplay").textContent=`${String(Math.floor(timerRemaining/60)).padStart(2,"0")}:${String(timerRemaining%60).padStart(2,"0")}`;}
+document.getElementById("timerLength").addEventListener("change",e=>{if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerRemaining=Number(e.target.value)*60;paintTimer();});document.getElementById("timerStart").addEventListener("click",()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerRemaining--;paintTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerInterval=null;data.sessions.push({minutes:Number(document.getElementById("timerLength").value),completedAt:new Date().toISOString()});save();alert("Study session complete. Take a short break before your next session.");}},1000);});document.getElementById("timerPause").addEventListener("click",()=>{clearInterval(timerInterval);timerInterval=null;});document.getElementById("timerReset").addEventListener("click",()=>{clearInterval(timerInterval);timerInterval=null;timerRemaining=Number(document.getElementById("timerLength").value)*60;paintTimer();});
+function downloadBackup(){const blob=new Blob([JSON.stringify({format:"ExamPath backup",version:2,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="exampath-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+document.getElementById("exportButton").addEventListener("click",downloadBackup);document.getElementById("importButton").addEventListener("click",()=>document.getElementById("importFile").click());document.getElementById("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text()),incoming=normalise(parsed.data||parsed);if(!window.confirm(`Import ${incoming.tasks.length} tasks, ${incoming.topics.length} topics and ${incoming.attempts.length} practice records? This replaces the current data.`))return;data=incoming;save();alert("Backup imported successfully.");}catch(error){alert("That file does not look like a valid ExamPath backup.");}finally{e.target.value="";}});
+document.getElementById("clearButton").addEventListener("click",()=>{if(!confirm("Clear all study tasks, topics and practice records saved in this browser? Export a backup first if you may need them."))return;data=emptyData();localStorage.removeItem(STORE);localStorage.removeItem(NEW_STORE);qIndex=0;chosen=null;answered=false;render();showQuestion();});
+if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(()=>{document.getElementById("connectionLabel").textContent=navigator.onLine?"Ready to study":"Offline mode";}).catch(()=>{document.getElementById("connectionLabel").textContent="Offline setup unavailable";}));}
+window.addEventListener("online",()=>document.getElementById("connectionLabel").textContent="Back online");window.addEventListener("offline",()=>document.getElementById("connectionLabel").textContent="Offline mode");
+render();showQuestion();paintTimer();
